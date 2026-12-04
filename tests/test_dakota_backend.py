@@ -298,12 +298,12 @@ def test_dakota_failed_realizations(config: Any, eval_func: Any) -> None:
 
 
 def test_dakota_evaluation_policy_separate(config: Any, eval_func: Any) -> None:
-    config["gradient"] = {"evaluation_policy": "separate"}
+    config.setdefault("optimizer", {})["evaluation_policy"] = "separate"
     result = optimize(config, initial_values, eval_func())
     assert result.results is not None
     assert np.allclose(result.results.variables, [0.0, 0.0, 0.5], atol=0.02)
 
-    config["gradient"] = {"evaluation_policy": "separate"}
+    config.setdefault("optimizer", {})["evaluation_policy"] = "separate"
     result = optimize(config, initial_values, eval_func())
     assert result.results is not None
     assert np.allclose(result.results.variables, [0.0, 0.0, 0.5], atol=0.02)
