@@ -79,7 +79,7 @@ class DakotaBackend(Backend):
         See the [ropt.backend.Backend][] abstract base class.
 
         # noqa
-        """  # ruff: ignore[docstring-missing-exception]
+        """  # ruff: ignore[undocumented-raised-exception]
         _, _, self._method = backend_config.method.lower().rpartition("/")
         if self._method == "default":
             self._method = _DEFAULT_METHOD
